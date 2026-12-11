@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>FileCraft Tester</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; }
+    form { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+    pre { background: #f4f4f4; padding: 10px; overflow: auto; }
+    button { padding: 6px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Compress Image</h2>
+  <form id="compressForm">
+    <input type="file" name="file" accept="image/*" required /><br /><br />
+    Quality (10-95): <input type="number" name="quality" value="60" min="10" max="95" /><br /><br />
+    <button type="submit">Compress</button>
+    <pre id="compressResult"></pre>
+  </form>
+
+  <h2>Convert Image</h2>
+  <form id="convertForm">
+    <input type="file" name="file" accept="image/*" required /><br /><br />
+    Convert to:
+    <select name="target_format">
+      <option>jpg</option>
+      <option>png</option>
+      <option>webp</option>
+    </select><br /><br />
+    <button type="submit">Convert</button>
+    <pre id="convertResult"></pre>
+  </form>
+
+  <script>
+    function setup(formId, resultId, url) {
+      document.getElementById(formId).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const out = document.getElementById(resultId);
+        out.textContent = "Processing...";
+        const res = await fetch(url, { method: "POST", body: new FormData(e.target) });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+        if (data.download_url) {
+          const a = document.createElement("a");
+          a.href = data.download_url;
+          a.textContent = "Download result";
+          out.appendChild(document.createElement("br"));
+          out.appendChild(a);
+        }
+      });
+    }
+    setup("compressForm", "compressResult", "/api/file/compress-image");
+    setup("convertForm", "convertResult", "/api/file/convert-image");
+  </script>
+</body>
+</html>

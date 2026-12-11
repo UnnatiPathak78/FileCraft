@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Tailwind v3 users: replace the line above with
+   @tailwind base;
+   @tailwind components;
+   @tailwind utilities;
+*/
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Figtree", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
